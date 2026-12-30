@@ -119,6 +119,11 @@ body{
 }
 
 .cell{
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -126,6 +131,11 @@ body{
     height: 70px;
     background-color: rgba(20, 20, 30, 0.8);
     border-radius: 5px;
+}
+
+.cell:focus-visible{
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 
 /* x - animation */
