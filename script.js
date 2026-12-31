@@ -77,6 +77,39 @@ const symbols = {
 }
 
 const gameCell = document.querySelectorAll(".empty");
+
+// Arrow-key navigation: move focus around the 3x3 board, wrapping at edges.
+// Enter/Space still activate the focused cell button natively.
+const boardSize = 3;
+gameCell.forEach((cellElement, index) => {
+    cellElement.addEventListener('keydown', (event) => {
+        const row = Math.floor(index / boardSize);
+        const column = index % boardSize;
+        let nextRow = row;
+        let nextColumn = column;
+
+        switch (event.key) {
+            case 'ArrowRight':
+                nextColumn = (column + 1) % boardSize;
+                break;
+            case 'ArrowLeft':
+                nextColumn = (column - 1 + boardSize) % boardSize;
+                break;
+            case 'ArrowDown':
+                nextRow = (row + 1) % boardSize;
+                break;
+            case 'ArrowUp':
+                nextRow = (row - 1 + boardSize) % boardSize;
+                break;
+            default:
+                return;
+        }
+
+        event.preventDefault();
+        gameCell[nextRow * boardSize + nextColumn].focus();
+    });
+});
+
 const displayAnimation = (i, currentPlayer) => {
     currentPlayer === 'x' ? gameCell[i].innerHTML = `${symbols.x}` : gameCell[i].innerHTML = `${symbols.o}`    
 }
